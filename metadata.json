@@ -1,0 +1,5 @@
+{
+  "name": "TraibeTech CMS",
+  "description": "A mini-CMS (Content Management System) where users can create, manage, and edit blog articles. The app features a tree-structured navigation for articles and categories, a text editor, and a table view for article management.",
+  "requestFramePermissions": []
+}

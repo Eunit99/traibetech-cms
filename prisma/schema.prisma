@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ArticleStatus {
+  Draft
+  Published
+}
+
+model Article {
+  id        String        @id @default(uuid()) @db.Uuid
+  title     String
+  slug      String        @unique
+  content   String
+  category  String
+  status    ArticleStatus @default(Draft)
+  createdAt DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(6)
+}
